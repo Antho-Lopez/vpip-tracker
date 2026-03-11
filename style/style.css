@@ -1,0 +1,373 @@
+/* ============================================================
+RESET & BASE
+============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+    --bg:        #0d1117;
+    --surface:   #161b22;
+    --surface2:  #1c2330;
+    --border:    #30363d;
+    --accent:    #00b37e;
+    --accent2:   #58a6ff;
+    --text:      #e6edf3;
+    --muted:     #8b949e;
+    --hero-glow: rgba(0, 179, 126, 0.15);
+    --danger:    #ef5350;
+    --warn:      #ffb74d;
+    --radius:    8px;
+}
+
+html { font-size: 15px; }
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    min-height: 100vh;
+    line-height: 1.5;
+}
+
+/* ============================================================
+LAYOUT
+============================================================ */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px 60px;
+}
+
+/* ============================================================
+HEADER
+============================================================ */
+.site-header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 0;
+    margin-bottom: 32px;
+}
+.site-header .inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+.logo {
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: var(--accent);
+}
+.logo span { color: var(--text); }
+.subtitle {
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+.badge-hands {
+    margin-left: auto;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 4px 14px;
+    font-size: 0.82rem;
+    color: var(--muted);
+}
+.badge-hands b { color: var(--accent2); }
+
+/* ============================================================
+UPLOAD CARD
+============================================================ */
+.upload-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px 28px;
+    margin-bottom: 28px;
+}
+.upload-card h2 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.upload-card h2::before {
+    content: '📂';
+    font-size: 1.1rem;
+}
+.upload-row {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+.file-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--surface2);
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+    padding: 10px 18px;
+    cursor: pointer;
+    transition: border-color .2s, background .2s;
+    color: var(--muted);
+    font-size: 0.88rem;
+    flex: 1;
+    min-width: 200px;
+}
+.file-label:hover {
+    border-color: var(--accent);
+    background: rgba(0,179,126,.06);
+    color: var(--text);
+}
+.file-label input[type="file"] { display: none; }
+#file-name {
+    font-size: 0.82rem;
+    color: var(--accent2);
+    margin-top: 6px;
+}
+.btn-upload {
+    background: var(--accent);
+    color: #000;
+    font-weight: 700;
+    border: none;
+    border-radius: var(--radius);
+    padding: 11px 28px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: opacity .15s, transform .1s;
+    white-space: nowrap;
+}
+.btn-upload:hover { opacity: .88; }
+.btn-upload:active { transform: scale(.97); }
+
+/* ============================================================
+ALERT MESSAGES
+============================================================ */
+.alert {
+    border-radius: var(--radius);
+    padding: 14px 20px;
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+    border-left: 4px solid;
+}
+.alert-success {
+    background: rgba(0,179,126,.1);
+    border-color: var(--accent);
+    color: #a8f0d5;
+}
+.alert-warn {
+    background: rgba(255,183,77,.08);
+    border-color: var(--warn);
+    color: #ffd08a;
+}
+.alert-error {
+    background: rgba(239,83,80,.1);
+    border-color: var(--danger);
+    color: #f8a5a3;
+}
+.alert ul { margin: 6px 0 0 18px; }
+
+/* ============================================================
+SEARCH BAR
+============================================================ */
+.search-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+}
+.search-input-wrap {
+    position: relative;
+    flex: 1;
+    min-width: 220px;
+}
+.search-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    pointer-events: none;
+    font-size: 1rem;
+}
+#search-input {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 10px 14px 10px 38px;
+    color: var(--text);
+    font-size: 0.92rem;
+    outline: none;
+    transition: border-color .2s;
+}
+#search-input:focus { border-color: var(--accent); }
+#search-input::placeholder { color: var(--muted); }
+.search-count {
+    color: var(--muted);
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+.search-count b { color: var(--text); }
+
+/* ============================================================
+STATS TABLE
+============================================================ */
+.table-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    overflow-x: auto;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+thead th {
+    background: var(--surface2);
+    padding: 12px 16px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    transition: color .15s;
+}
+thead th:hover { color: var(--text); }
+thead th.sorted { color: var(--accent2); }
+thead th .sort-arrow { margin-left: 4px; opacity: .5; }
+thead th.sorted .sort-arrow { opacity: 1; }
+
+tbody tr {
+    border-bottom: 1px solid rgba(48,54,61,.6);
+    transition: background .12s;
+}
+tbody tr:last-child { border-bottom: none; }
+tbody tr:hover { background: rgba(255,255,255,.03); }
+
+/* Hero row */
+tbody tr.hero-row {
+    background: var(--hero-glow);
+}
+tbody tr.hero-row:hover {
+    background: rgba(0,179,126,.22);
+}
+
+td {
+    padding: 11px 16px;
+    white-space: nowrap;
+}
+
+/* Player name cell */
+.player-cell {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.hero-badge {
+    background: var(--accent);
+    color: #000;
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 10px;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+}
+.player-name { font-weight: 500; }
+
+/* Stat pill */
+.stat-pill {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 0.88rem;
+    min-width: 52px;
+    text-align: center;
+    background: rgba(255,255,255,.06);
+}
+.stat-null {
+    color: var(--muted);
+    font-size: 0.82rem;
+    font-style: italic;
+}
+
+/* Profile badge */
+.profile-badge {
+    display: inline-block;
+    padding: 3px 11px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.8rem;
+    border: 1px solid transparent;
+    white-space: nowrap;
+    letter-spacing: .02em;
+}
+
+/* Hands count */
+.hands-count { color: var(--muted); }
+
+/* Date */
+.date-cell { color: var(--muted); font-size: 0.84rem; }
+
+/* No results */
+.no-results {
+    text-align: center;
+    padding: 48px 20px;
+    color: var(--muted);
+}
+.no-results .icon { font-size: 2.5rem; margin-bottom: 12px; }
+
+/* ============================================================
+LEGEND
+============================================================ */
+.legend {
+    margin-bottom: 16px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+    font-size: 0.78rem;
+    color: var(--muted);
+    padding: 0 4px;
+}
+.legend-item { display: flex; align-items: center; gap: 5px; }
+.legend-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+/* ============================================================
+EMPTY STATE (no data yet)
+============================================================ */
+.empty-state {
+    text-align: center;
+    padding: 64px 20px;
+    color: var(--muted);
+}
+.empty-state .icon { font-size: 3rem; margin-bottom: 16px; }
+.empty-state h3 { font-size: 1.1rem; color: var(--text); margin-bottom: 8px; }
+
+/* ============================================================
+RESPONSIVE
+============================================================ */
+@media (max-width: 600px) {
+    .site-header .inner { flex-wrap: wrap; }
+    .badge-hands { margin-left: 0; }
+    td, th { padding: 9px 10px; }
+}
