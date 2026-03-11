@@ -43,6 +43,7 @@ http://localhost/{votre_dossier}/
 2. **Tableau de stats** : affiche pour chaque joueur rencontré :
    - **VPIP** : % de mains où le joueur entre volontairement dans le pot
    - **PFR** : % de mains où il raise preflop
+   - **PROFIL** : Profil estimé du joueur en fonction de ses statistiques 
    - **Mains** : nombre total de mains jouées ensemble
    - **Dernière confrontation** : date/heure de la dernière main commune
 
@@ -76,6 +77,12 @@ Les couleurs indiquent le profil du joueur :
 
 ```
 vpip-tracker/
+├──img
+   └──white-spade.png
+├──style
+   └──style.js
+├──script
+   └──script.js
 ├── index.php      → Page principale (tableau + upload + recherche)
 ├── upload.php     → Traitement des fichiers importés
 ├── parser.php     → Analyse des hand history Betclic
